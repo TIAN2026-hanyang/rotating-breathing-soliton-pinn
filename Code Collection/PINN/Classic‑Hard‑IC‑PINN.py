@@ -507,11 +507,8 @@ def normalized_pde_loss(
     fv: torch.Tensor,
     xyz: torch.Tensor,
 ) -> torch.Tensor:
-    x = xyz[:, 0:1]
-    y = xyz[:, 1:2]
-    scale = 1.0 + x.square() + y.square()
-    return torch.mean((fu.square() + fv.square()) / scale.square())
-
+    """Return the unweighted mean squared PDE residual."""
+    return torch.mean(fu.square() + fv.square())
 
 def independent_pde_test_points(count: int, cfg: Config, seed: int) -> np.ndarray:
     if count <= 0:
