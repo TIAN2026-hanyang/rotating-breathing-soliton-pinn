@@ -6,10 +6,12 @@ psi_theta(x, y, z) = psi0(x, y) + (z/z_max) * N_theta(x, y, z), where psi0
 is the prescribed input field. The correction vanishes at z=0, so the
 initial condition holds by construction.
 
-Training uses one Adam loop with a lateral boundary penalty and a PDE
-residual penalty weighted pointwise by 1/(1 + x^2 + y^2)^2. The initial
-condition error is recorded for monitoring. Post-training evaluation
-reports both raw and weighted residuals on independent test points.
+Training uses a single Adam loop to minimize the normalized lateral
+boundary loss and the unweighted mean squared PDE residual.
+The initial condition is enforced by construction, and its error
+is monitored separately. Both raw and weighted PDE residuals are
+recorded after training for diagnostic purposes. The manuscript
+reports the unweighted residuals.
 
 The default case is v0.8_d3.60, with 10,000 PDE collocation points and
 10,000 Adam updates. Config.pretrain_steps and Config.finetune_steps are
@@ -64,10 +66,9 @@ class Config:
     beam_sigma_data: float = 1.20
     beam_sigma_pde: float = 1.50
 
-    # For fair cost comparison, the classical PINN uses
-    # pretrain_steps + finetune_steps Adam iterations as a single-stage
-    # IC+BC+PDE training. These names are kept so you can compare directly
-    # with the original code's configuration.
+    # M2 uses a single Adam loop with L_BC + L_PDE.
+    # The total number of Adam updates is 10,000.
+    # The initial-condition error is monitored separately.
     pretrain_steps: int = 3000
     pretrain_lr: float = 1.0e-3
     finetune_steps: int = 7000
