@@ -1547,7 +1547,7 @@ def train_case(
         "initial_condition_relative_error": float(initial_condition_error),
         "soft_ic_relative_error": float(initial_condition_error),
         "hard_ic_relative_error": None,
-        "training_loss": "Stage I: L_ana + L_IC + L_BC; Stage II: lambda_a(k)*L_ana + L_IC + L_BC + L_PDE",
+        "training_loss": "Single-stage Adam with lambda_a(k)*L_ana + L_IC + L_BC + L_PDE",
         "network_parameterization": "psi_theta = psi_w0(x,y,z) + N_theta(x,y,z)",
         "training_uses_numerical_solution": False,
         "numerical_solution_used_only_for_validation": True,
